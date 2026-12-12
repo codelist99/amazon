@@ -2,7 +2,6 @@ const { sql, setup } = require('../lib/database');
 const { safe, token, authorized } = require('../lib/admin');
 module.exports = async (req, res) => {
   try {
-    await setup();
     const action = String(req.query.action || 'report');
     if (action === 'login' && req.method === 'POST') {
       if (!safe(req.body?.pin, process.env.AMAZON_ADMIN_PIN || '187')) return res.status(401).json({ error: 'Incorrect PIN' });
@@ -11,6 +10,7 @@ module.exports = async (req, res) => {
     }
     if (!authorized(req)) return res.status(401).json({ error: 'Admin sign-in required' });
     if (action !== 'report') return res.status(404).json({ error: 'Not found' });
+    await setup();
     const [leads, events, totals] = await Promise.all([
       sql`SELECT id,response_id,name,email,phone,status,answers,hidden_fields,submitted_at,created_at FROM amazon_leads ORDER BY COALESCE(submitted_at,created_at) DESC LIMIT 500`,
       sql`SELECT event_type,COUNT(*)::int count,COUNT(DISTINCT session_id)::int people FROM amazon_events GROUP BY event_type ORDER BY count DESC`,
