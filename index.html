@@ -159,7 +159,7 @@ async function loadTypeform() {
 
   const eventId = 'evt_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
 
-  const dynamicUrl = `https://ft4hb00iw1i.typeform.com/to/jZj3RjC3?fbclid=${encodeURIComponent(urlParams.get('fbclid') || '')}&event_source_url=${encodeURIComponent(window.location.href)}&client_ip_address=${encodeURIComponent(clientIP)}&client_user_agent=${encodeURIComponent(navigator.userAgent)}&event_id=${encodeURIComponent(eventId)}&utm_source=${encodeURIComponent(urlParams.get('utm_source') || '')}&utm_medium=${encodeURIComponent(urlParams.get('utm_medium') || '')}&utm_campaign=${encodeURIComponent(urlParams.get('utm_campaign') || '')}&utm_content=${encodeURIComponent(urlParams.get('utm_content') || '')}&utm_term=${encodeURIComponent(urlParams.get('utm_term') || '')}`;
+  const dynamicUrl = '/questionnaire.html?' + urlParams.toString();
 
   iframe.src = dynamicUrl;
 }
@@ -241,4 +241,4 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }, 1000);
 });
-</script></body></html>
+</script><script src="/assets/tracker.js" defer></script></body></html>
