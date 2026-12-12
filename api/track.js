@@ -2,6 +2,7 @@ const { sql, setup } = require('../lib/database');
 const clean = (value, size = 500) => String(value || '').trim().slice(0, size);
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (process.env.AMAZON_TRACKING_ENABLED !== 'true') return res.status(204).end();
   try {
     await setup();
     const body = req.body || {};
